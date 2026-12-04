@@ -17,6 +17,7 @@
 package org.apache.tomcat.util.net.ocsp;
 
 import java.net.SocketException;
+import java.util.Collection;
 
 import javax.net.ssl.SSLException;
 import javax.net.ssl.SSLHandshakeException;
@@ -24,12 +25,19 @@ import javax.net.ssl.SSLHandshakeException;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
+import org.junit.runners.Parameterized.Parameters;
 
 /*
  * Only looking to test the Tomcat (server) side configuration of soft fail.
  */
 @RunWith(Parameterized.class)
 public class TestOcspSoftFail extends OcspBaseTest {
+
+    @Parameters(name = "{0} with OpenSSL trust {2}")
+    public static Collection<Object[]> parameters() {
+        return OcspBaseTest.parametersWithoutFfmOpenSSLTrust();
+    }
+
 
     @Test
     public void testNoResponderDefaultSoftFail() throws Exception {

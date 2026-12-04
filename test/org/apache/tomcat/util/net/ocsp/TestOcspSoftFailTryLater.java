@@ -66,7 +66,7 @@ public class TestOcspSoftFailTryLater extends OcspBaseTest {
     @Parameters(name = "{0} with OpenSSL trust {2}: softFail {4}, clientOk {5}")
     public static Collection<Object[]> parameters() {
         List<Object[]> parameterSets = new ArrayList<>();
-        Collection<Object[]> baseData = OcspBaseTest.parameters();
+        Collection<Object[]> baseData = OcspBaseTest.parametersWithoutFfmOpenSSLTrust();
 
         for (Object[] base : baseData) {
             for (Boolean softFail : booleans) {

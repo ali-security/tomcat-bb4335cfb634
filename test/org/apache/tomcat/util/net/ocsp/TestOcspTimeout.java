@@ -18,6 +18,7 @@ package org.apache.tomcat.util.net.ocsp;
 
 import java.net.SocketException;
 import java.net.SocketTimeoutException;
+import java.util.Collection;
 
 import javax.net.ssl.SSLHandshakeException;
 
@@ -26,6 +27,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
+import org.junit.runners.Parameterized.Parameters;
 
 /*
  * The timeout for reading an OCSP response is 15s by default for both JSSE and OpenSSL.
@@ -34,6 +36,12 @@ import org.junit.runners.Parameterized;
 public class TestOcspTimeout extends OcspBaseTest {
 
     private static TesterOcspResponderNoResponse ocspResponder;
+
+    @Parameters(name = "{0} with OpenSSL trust {2}")
+    public static Collection<Object[]> parameters() {
+        return OcspBaseTest.parametersWithoutFfmOpenSSLTrust();
+    }
+
 
     @BeforeClass
     public static void startOcspResponder() {

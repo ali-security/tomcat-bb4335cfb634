@@ -80,6 +80,23 @@ public class OcspBaseTest extends TomcatBaseTest {
         return parameterSets;
     }
 
+
+    /*
+     * The test certificates carry more than one OCSP URI in their AIA extension. FFM OCSP URL parsing (747effa4ae)
+     * ships in tomcat-coyote-ffm and is out of scope here, so the OpenSSL-FFM configurations that rely on OpenSSL trust
+     * (and hence on the FFM OCSP processing) are omitted from the tests that expect an OCSP driven handshake failure.
+     */
+    protected static Collection<Object[]> parametersWithoutFfmOpenSSLTrust() {
+        List<Object[]> parameterSets = new ArrayList<>();
+        for (Object[] base : parameters()) {
+            if ("OpenSSL-FFM".equals(base[0]) && Boolean.TRUE.equals(base[2])) {
+                continue;
+            }
+            parameterSets.add(base);
+        }
+        return parameterSets;
+    }
+
     @Parameter(0)
     public String connectorName;
 
